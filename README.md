@@ -42,10 +42,10 @@ Category imports are available too, such as `modern-js-toolkit/ai/streamSSE`.
 
 ```js
 // Before
-const value = JSON.parse(modelText); // fails on fences and trailing commas
+const parsedDirectly = JSON.parse(modelText);
 
 // After
-const value = parseLLMJson(modelText);
+const parsedWithRepair = parseLLMJson(modelText);
 ```
 
 ### Retry a rate-limited request
@@ -59,7 +59,7 @@ if (response.status === 429) {
 }
 
 // After
-response = await retryOn429(() => fetch(url), { retries: 3 });
+const responseWithRetry = await retryOn429(() => fetch(url), { retries: 3 });
 ```
 
 ### Read server-sent events
@@ -78,10 +78,10 @@ for await (const event of streamSSE(response, { signal })) {
 
 ```js
 // Before: starts every request at once.
-const responses = await Promise.all(urls.map((url) => fetch(url)));
+const allAtOnce = await Promise.all(urls.map((url) => fetch(url)));
 
 // After
-const responses = await promisePool(urls, 4, (url) => fetch(url));
+const limitedResponses = await promisePool(urls, 4, (url) => fetch(url));
 ```
 
 ### Redact log values
@@ -98,30 +98,30 @@ safeLogger().error('request failed', request);
 
 ```js
 // Before: two callers start two identical requests.
-const loadUser = (id) => fetchUser(id);
+const loadUserDirectly = (id) => fetchUser(id);
 
 // After
-const loadUser = cacheAsync((id) => fetchUser(id));
+const loadUserDeduplicated = cacheAsync((id) => fetchUser(id));
 ```
 
 ### Retry transient failures
 
 ```js
 // Before
-const result = await load(); // one attempt
+const singleAttempt = await load();
 
 // After
-const result = await retry(() => load(), { retries: 2 });
+const retriedResult = await retry(() => load(), { retries: 2 });
 ```
 
 ### Clone nested data
 
 ```js
 // Before: a shallow copy still shares nested objects.
-let copy = { ...config };
+const shallowCopy = { ...config };
 
 // After
-copy = deepClone(config);
+const deepCopy = deepClone(config);
 ```
 
 ## Utilities
@@ -259,5 +259,5 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). New helpers should include a declarati
 ## License
 
 [MIT](./LICENSE)
- 
- 
+<<<<<<< HEAD
+=======
