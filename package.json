@@ -1,0 +1,150 @@
+{
+  "name": "modern-js-toolkit",
+  "version": "0.1.0",
+  "description": "JavaScript helpers for AI APIs, async work, caching, and runtime safety.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./ai": {
+      "types": "./src/ai/index.d.ts",
+      "import": "./src/ai/index.js"
+    },
+    "./ai/*": {
+      "types": "./src/ai/*.d.ts",
+      "import": "./src/ai/*.js"
+    },
+    "./async": {
+      "types": "./src/async/index.d.ts",
+      "import": "./src/async/index.js"
+    },
+    "./async/*": {
+      "types": "./src/async/*.d.ts",
+      "import": "./src/async/*.js"
+    },
+    "./cache": {
+      "types": "./src/cache/index.d.ts",
+      "import": "./src/cache/index.js"
+    },
+    "./cache/*": {
+      "types": "./src/cache/*.d.ts",
+      "import": "./src/cache/*.js"
+    },
+    "./resilience": {
+      "types": "./src/resilience/index.d.ts",
+      "import": "./src/resilience/index.js"
+    },
+    "./resilience/*": {
+      "types": "./src/resilience/*.d.ts",
+      "import": "./src/resilience/*.js"
+    },
+    "./validate": {
+      "types": "./src/validate/index.d.ts",
+      "import": "./src/validate/index.js"
+    },
+    "./validate/*": {
+      "types": "./src/validate/*.d.ts",
+      "import": "./src/validate/*.js"
+    },
+    "./object": {
+      "types": "./src/object/index.d.ts",
+      "import": "./src/object/index.js"
+    },
+    "./object/*": {
+      "types": "./src/object/*.d.ts",
+      "import": "./src/object/*.js"
+    },
+    "./array": {
+      "types": "./src/array/index.d.ts",
+      "import": "./src/array/index.js"
+    },
+    "./array/*": {
+      "types": "./src/array/*.d.ts",
+      "import": "./src/array/*.js"
+    },
+    "./string": {
+      "types": "./src/string/index.d.ts",
+      "import": "./src/string/index.js"
+    },
+    "./string/*": {
+      "types": "./src/string/*.d.ts",
+      "import": "./src/string/*.js"
+    },
+    "./http": {
+      "types": "./src/http/index.d.ts",
+      "import": "./src/http/index.js"
+    },
+    "./http/*": {
+      "types": "./src/http/*.d.ts",
+      "import": "./src/http/*.js"
+    },
+    "./realtime": {
+      "types": "./src/realtime/index.d.ts",
+      "import": "./src/realtime/index.js"
+    },
+    "./realtime/*": {
+      "types": "./src/realtime/*.d.ts",
+      "import": "./src/realtime/*.js"
+    },
+    "./logger": {
+      "types": "./src/logger/index.d.ts",
+      "import": "./src/logger/index.js"
+    },
+    "./logger/*": {
+      "types": "./src/logger/*.d.ts",
+      "import": "./src/logger/*.js"
+    },
+    "./dom": {
+      "types": "./src/dom/index.d.ts",
+      "import": "./src/dom/index.js"
+    },
+    "./dom/*": {
+      "types": "./src/dom/*.d.ts",
+      "import": "./src/dom/*.js"
+    },
+    "./storage": {
+      "types": "./src/storage/index.d.ts",
+      "import": "./src/storage/index.js"
+    },
+    "./storage/*": {
+      "types": "./src/storage/*.d.ts",
+      "import": "./src/storage/*.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "javascript",
+    "llm",
+    "ai",
+    "utilities",
+    "helpers",
+    "async",
+    "retry",
+    "streaming",
+    "sse",
+    "nodejs",
+    "browser"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint src tests examples",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "vitest": "^2.1.8"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
