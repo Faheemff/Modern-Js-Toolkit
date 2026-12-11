@@ -259,5 +259,5 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). New helpers should include a declarati
 ## License
 
 [MIT](./LICENSE)
-#   M o d e r n - J s - T o o l k i t  
+ 
  
